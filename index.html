@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login • Remember Me (Grid)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, Arial, sans-serif;
+      min-height: 100vh; display: grid; place-items: center;
+      background: #f5f7fb;
+    }
+
+    .card {
+      width: min(420px, 92vw);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      padding: 20px 22px;
+      display: grid;
+      row-gap: 14px;
+      grid-template-columns: 1fr 2fr;
+      grid-template-areas:
+        "title   title"
+        "emailL  emailI"
+        "passL   passI"
+        "remember remember"
+        "actions actions"
+        "msg     msg";
+    }
+
+    h1 { grid-area: title; margin: 0 0 6px; font-size: 22px; }
+
+    .label-email  { grid-area: emailL; align-self: center; }
+    .input-email  { grid-area: emailI; }
+    .label-pass   { grid-area: passL;  align-self: center; }
+    .input-pass   { grid-area: passI;  }
+
+    .remember     { grid-area: remember; display: flex; gap: 8px; align-items: center; }
+    .actions      { grid-area: actions; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .msg          { grid-area: msg; font-size: 14px; color: #0a7; min-height: 1.2em; }
+
+    label { font-weight: 600; color: #333; }
+    input[type="email"], input[type="password"] {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid #d9deea; border-radius: 10px; outline: none;
+    }
+    input:focus { border-color: #5a78ff; box-shadow: 0 0 0 3px rgba(90,120,255,.15); }
+
+    button {
+      padding: 10px 12px; border: 0; border-radius: 10px;
+      cursor: pointer; font-weight: 600;
+    }
+    .btn-primary { background: #5a78ff; color: #fff; }
+    .btn-ghost   { background: #eef2ff; color: #3949ab; }
+
+    @media (max-width: 520px) {
+      .card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "title"
+          "emailL"
+          "emailI"
+          "passL"
+          "passI"
+          "remember"
+          "actions"
+          "msg";
+      }
+    }
+  </style>
+</head>
+<body>
+  <form class="card" id="loginForm">
+    <h1>Login</h1>
+
+    <label for="email" class="label-email">Email</label>
+    <input  id="email" class="input-email" type="email" placeholder="you@example.com" required />
+
+    <label for="password" class="label-pass">Password</label>
+    <input  id="password" class="input-pass" type="password" placeholder="••••••••" required />
+
+    <div class="remember">
+      <input type="checkbox" id="rememberMe" />
+      <label for="rememberMe" style="font-weight:500">Remember Me</label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">Login</button>
+      <button type="button" id="clearBtn" class="btn-ghost">Clear Remember Me</button>
+    </div>
+
+    <div id="message" class="msg"></div>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>
